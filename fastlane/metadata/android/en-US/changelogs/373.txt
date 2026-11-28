@@ -1,0 +1,1 @@
+Keeps the current chapter open when scrolling to the last verses in normal and reading modes. Manual navigation with arrows and horizontal swipes remains available.

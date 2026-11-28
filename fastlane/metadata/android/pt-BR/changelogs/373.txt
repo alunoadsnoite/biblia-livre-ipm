@@ -1,0 +1,1 @@
+Corrige a troca automática de capítulo ao rolar até os últimos versículos, nos modos normal e leitura. A navegação manual por setas e gestos horizontais continua disponível.
