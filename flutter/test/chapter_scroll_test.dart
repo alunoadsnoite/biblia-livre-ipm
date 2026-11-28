@@ -46,6 +46,8 @@ void main() {
             matching: find.byType(Scrollable),
           ),
         );
+        final controller = tester.widget<ListView>(list).controller!;
+        controller.jumpTo(controller.position.maxScrollExtent);
         await tester.pumpAndSettle();
 
         expect(find.text('Texto do segundo capítulo.'), findsNothing);
