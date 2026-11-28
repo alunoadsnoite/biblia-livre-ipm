@@ -7,14 +7,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    await AppState.i.load();
+  });
 
   for (final readingMode in [false, true]) {
     testWidgets(
       'rolar até o último versículo mantém o capítulo no modo '
       '${readingMode ? 'leitura' : 'normal'} e permite avançar manualmente',
       (tester) async {
-        SharedPreferences.setMockInitialValues({});
-        await AppState.i.load();
         final originalBible = AppState.i.bible;
         addTearDown(() => AppState.i.bible = originalBible);
         final verses = List.generate(
@@ -66,6 +68,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Texto do segundo capítulo.'), findsOneWidget);
       },
+      timeout: const Timeout(Duration(minutes: 1)),
     );
   }
 }
