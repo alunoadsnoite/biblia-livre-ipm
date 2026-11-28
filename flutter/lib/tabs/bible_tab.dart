@@ -214,7 +214,6 @@ class _BibleTabState extends State<BibleTab> {
   int? _bookIndex;
   int? _chapter;
   int? _focusVerse;
-  bool _seekingVerse = false;
 
   /// Chave do versículo focado, usada para rolar até ele depois do build.
   final GlobalKey _focusKey = GlobalKey();
@@ -413,12 +412,10 @@ class _BibleTabState extends State<BibleTab> {
   /// anterior fazia) só funcionava por acaso, porque os itens seguintes liam
   /// o valor novo no mesmo passe.
   void _scrollToFocusVerse() {
-    _seekingVerse = true;
     final target = _focusVerse;
     void seek() {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         if (!mounted || _focusVerse != target || !_chapterScroll.hasClients) {
-          _seekingVerse = false;
           return;
         }
         final ctx = _focusKey.currentContext;
@@ -428,11 +425,9 @@ class _BibleTabState extends State<BibleTab> {
             duration: const Duration(milliseconds: 300),
             alignment: 0.15,
           );
-          _seekingVerse = false;
         } else {
           final pos = _chapterScroll.position;
           if (pos.pixels >= pos.maxScrollExtent) {
-            _seekingVerse = false;
             return;
           }
           _chapterScroll.jumpTo(
