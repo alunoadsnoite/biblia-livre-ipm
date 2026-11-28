@@ -1,0 +1,1 @@
+Mantiene abierto el capítulo al desplazarse hasta los últimos versículos, en los modos normal y lectura. Se mantiene la navegación manual con flechas y gestos horizontales.
